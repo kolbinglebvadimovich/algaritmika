@@ -1,0 +1,34 @@
+#include <iostream>
+
+int countGreater(const int* arr, int size, int pivot)
+{
+    int low = 0;
+    int high = size;
+
+    while (low < high)
+    {
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] <= pivot)
+            low = mid + 1;
+        else
+            high = mid;
+    }
+
+    return size - low;
+}
+
+int main()
+{
+    int arr[] = {14, 16, 19, 32, 32, 32, 56, 69, 72};
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    int pivot;
+    std::cout << "Введите точку отсчёта: " << std::endl;
+    std::cin >> pivot;
+
+    std::cout << "Количество элементов в массиве больших, чем "
+              << pivot << ": " << countGreater(arr, size, pivot) << std::endl;
+
+    return 0;
+}
